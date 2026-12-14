@@ -1,23 +1,34 @@
 import { expect, test } from "playwright/test";
 import { LoginPage } from "../src/pages/LoginPage";
+import { HomePage } from "../src/pages/HomePage";
 
+let loginPage: LoginPage;
+let homePage: HomePage;
 
-
-test('login page title test', async ({ page }) =>{
-
-    let loginPage = new LoginPage(page);
+test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
     await loginPage.goToLoginPage();
+    homePage = new HomePage(page);
+})
+
+test('login page title test', async ({ }) =>{
+
     const pageTitle = await loginPage.getLoginPageTitle();
     console.log('login page title::::', pageTitle);
     expect(pageTitle).toBe('Account Login');
 
 });
 
-test('forgot pwd link exist test', async ({ page }) =>{
+test('forgot pwd link exist test', async ({  }) =>{
 
-    let loginPage = new LoginPage(page);
-    await loginPage.goToLoginPage();
     expect(await loginPage.isForgotPwdLinkExist()).toBeTruthy();
+
+});
+
+test('user is able to login to app test', async ({  }) =>{
+
+   await loginPage.doLogin('testplaywrightpomsessionlearning123@test.com', 'test123');
+   expect(await homePage.isLogoutLinkExist()).toBeTruthy();
 
 });
 
