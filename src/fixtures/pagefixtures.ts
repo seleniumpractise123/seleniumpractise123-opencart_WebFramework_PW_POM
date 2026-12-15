@@ -5,12 +5,12 @@ import { HomePage } from '../pages/HomePage';
 
 //define types for page fixtures:
 type pageFixtures = {
-    loginPage: LoginPage;
-    homePage: HomePage;
+    loginPage: LoginPage,
+    homePage: HomePage
 };
 
 //extend playwright base test:
-baseTest.extend<pageFixtures> ({
+export let test = baseTest.extend<pageFixtures> ({
     
     loginPage: async ({ page }, use) => {
           let loginPage = new LoginPage(page);
@@ -22,5 +22,6 @@ baseTest.extend<pageFixtures> ({
           await use(homePage);
     },
 
+});
 
-})
+export { expect } from '@playwright/test';
