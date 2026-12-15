@@ -29,6 +29,7 @@ test('user is able to login to app test', async ({  }) =>{
 
    await loginPage.doLogin('testplaywrightpomsessionlearning123@test.com', 'test123');
    expect(await homePage.isLogoutLinkExist()).toBeTruthy();
+   
 
 });
 
