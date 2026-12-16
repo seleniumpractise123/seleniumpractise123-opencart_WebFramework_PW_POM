@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
-
+import dotenv from 'dotenv';
+const ENV = process.env.ENV || "qa";
+dotenv.config({ path: `config/.env.${ENV}` });
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -23,7 +25,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://naveenautomationlabs.com/',
+    baseURL: process.env.BASE_URL,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     headless: false,
