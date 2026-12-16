@@ -1,3 +1,6 @@
+
+
+declare const process: { env: { USERNAME?: string; PASSWORD?: string } };
 import { test , expect } from '../src/fixtures/pagefixtures';
 
 
@@ -22,7 +25,7 @@ test('forgot pwd link exist test', async ({ loginPage }) =>{
 
 test('user is able to login to app test', async ({ loginPage, homePage  }) =>{
 
-   await loginPage.doLogin('testplaywrightpomsessionlearning123@test.com', 'test123');
+    await loginPage.doLogin(process.env.USERNAME!, process.env.PASSWORD!);
    expect(await homePage.isLogoutLinkExist()).toBeTruthy();
    
 
