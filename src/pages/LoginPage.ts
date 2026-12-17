@@ -10,6 +10,7 @@ export class LoginPage extends BasePage {
     private readonly loginBtn: Locator;
     private readonly forgottenPasswordLink: Locator;
     private readonly logo: Locator;
+    private readonly loginErrorMessage: Locator;
     
     //const.... of the class: init the locators
     constructor(page: Page){
@@ -19,6 +20,7 @@ export class LoginPage extends BasePage {
         this.loginBtn = page.getByRole('button', { name: 'Login' });
         this.forgottenPasswordLink = page.getByRole('link', { name: 'Forgotten Password' }).first();
         this.logo = page.getByAltText('naveenopencart');
+        this.loginErrorMessage = page.locator('.alert.alert-danger.alert-dismissible');
     }
 
     //public page actions(methods) / behaviour
@@ -39,6 +41,10 @@ export class LoginPage extends BasePage {
         await this.emailId.fill(username);
         await this.password.fill(password);
         await this.loginBtn.click();
+    }
+
+    async isInvalidLoginErrorDisplayed(): Promise<boolean> {
+        return await this.loginErrorMessage.isVisible();
     }
 
     

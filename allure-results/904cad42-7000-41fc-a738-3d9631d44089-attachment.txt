@@ -1,2 +1,0 @@
-user creds: testplaywrightpomsessionlearning123@test.com : test123
-home page headers:  [ 'My Account', 'My Orders', 'My Affiliate Account', 'Newsletter' ]

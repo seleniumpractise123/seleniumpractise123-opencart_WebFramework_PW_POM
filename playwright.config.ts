@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 const ENV = process.env.ENV || "qa";
+console.log('Running tests on Environment: ', ENV);
 dotenv.config({ path: `config/.env.${ENV}` });
 /**
  * See https://playwright.dev/docs/test-configuration.
