@@ -26,9 +26,16 @@ test('forgot pwd link exist test', async ({ loginPage }) =>{
 test('user is able to login to app test', async ({ loginPage, homePage  }) =>{
 
     await loginPage.doLogin(process.env.USERNAME!, process.env.PASSWORD!);
-   expect(await homePage.isLogoutLinkExist()).toBeTruthy();
-   
+     expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
+     expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
+});
 
+test('login to app using wrong credentials with Data driven test', async ({ loginPage, testData }) => {
+
+    for(let row of testData){
+        loginPage.doLogin(row.username, row.password);
+        expect.soft(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
+    }
 });
 
 
