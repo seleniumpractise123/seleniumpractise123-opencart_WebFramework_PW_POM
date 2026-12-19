@@ -1,0 +1,1 @@
+user creds: testautomationplaywrightpomsessionlearning@gamil.com : automationTester@123

@@ -1,0 +1,13 @@
+[33m1703f6d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32m18th_Decv1[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m, [m[1;32m18th_Dec[m[33m)[m Merge pull request #6 from seleniumpractise123/17th_Dec
+[33m142ab1b[m[33m ([m[1;31morigin/17th_Dec[m[33m, [m[1;32m17th_Dec[m[33m)[m Deleted Reports folder data and updated the configuration files, added csv functionality
+[33m273bdab[m[33m ([m[1;32m1th_Dec[m[33m)[m Merge pull request #5 from seleniumpractise123/16th_Dec
+[33mdf1f23b[m[33m ([m[1;31morigin/16th_Dec[m[33m, [m[1;32m16th_Dec[m[33m)[m Updated the config files, added parameter based login functionality and pushing the code to git
+[33m0485f08[m Merge pull request #4 from seleniumpractise123/15th_Dec
+[33m94b7346[m[33m ([m[1;31morigin/15th_Dec[m[33m, [m[1;32m15th_Dec[m[33m)[m Adding allure report, updated loginpagefix, update some config in both package.json as well as playwright.config files
+[33mda7cf2f[m[33m ([m[1;32m14th_Dec[m[33m)[m Merge pull request #3 from seleniumpractise123/14th_Dec
+[33mad2ab88[m[33m ([m[1;31morigin/14th_Dec[m[33m)[m Pushing fixtures class, updated homepage, hompage test class and login page test class to git
+[33m909c0e1[m Merge pull request #2 from seleniumpractise123/13th_Dec
+[33m95b3115[m[33m ([m[1;31morigin/13th_Dec[m[33m, [m[1;32m13th_Dec[m[33m)[m Pushing open cart Playwright framework folder structure to Git
+[33m32ced0e[m Merge pull request #1 from seleniumpractise123/13th_Dec
+[33m6946427[m Adding playwright configurations for New Playwright framework
+[33mc394ec0[m Initial commit
