@@ -1,0 +1,4 @@
+user creds: invalid@open.com : wrong123
+user creds:  : pw1234
+user creds: testautomationplaywrightpomsessionlearning@gamil.com : 
+user creds: testautomationplaywrightpomsessionlearning@gamil.com : automationTester@123
