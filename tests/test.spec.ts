@@ -1,7 +1,7 @@
-import { process } from 'process';
+//import { process } from 'process';
 
-console.log("Node Environment:", process.env.NODE_ENV);
+//console.log("Node Environment:", process.env.NODE_ENV);
 
-console.log("Current Directory:", process.cwd());
+//console.log("Current Directory:", process.cwd());
 
-console.log("Node Version:", process.version);
+//console.log("Node Version:", process.version);
