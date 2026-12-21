@@ -3,6 +3,8 @@
 //declare const process: { env: { USERNAME?: string; PASSWORD?: string } };
 import { test , expect } from '../src/fixtures/pagefixtures';
 import { CsvHelper } from '../src/utils/CsvHelper';
+import { ExcelHelper } from '../src/utils/ExcelHelper';
+import { JsonHelper } from '../src/utils/JsonHelper';
 
 
 test.beforeEach(async ({ loginPage }) => {
@@ -46,6 +48,28 @@ let testData = CsvHelper.readCsv('src/data/loginData.csv');
 
 for(let row of testData){
     test(`invalid login test with - ${row.username} - ${row.password}` , async ( { loginPage }) => {
+        await loginPage.doLogin(row.username, row.password);
+        expect.soft(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
+    });
+}
+
+//MS excel - office latest
+//xlsx format
+//maintenance
+let loginTestData = ExcelHelper.readExcel('src/data/OpenCartTestData.xlsx','login');
+
+for(let row of loginTestData){
+    test(`invalid login test with - ${row.username} - ${row.password}` , async ( { loginPage }) => {
+        await loginPage.doLogin(row.username, row.password);
+        expect.soft(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
+    });
+}
+
+
+let loginJSONData = JsonHelper.readJson("src/data/logindata.json");
+
+for(let row of loginJSONData){
+    test(`invalid login test with JSON data - ${row.username} - ${row.password}` , async ( { loginPage }) => {
         await loginPage.doLogin(row.username, row.password);
         expect.soft(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
     });
