@@ -20,4 +20,7 @@ export class SearchResultsPage extends BasePage {
         return await this.searchResults.count();
     }
 
-    
+    async selectProduct(productName: string): Promise<void> {
+        await this.page.getByRole('link', { name: productName, exact: true}).first().click();
+    }
+}
