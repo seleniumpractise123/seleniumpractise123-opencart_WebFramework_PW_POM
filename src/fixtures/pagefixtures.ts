@@ -6,9 +6,11 @@ import { HomePage } from '../pages/HomePage';
 import { CsvHelper } from '../utils/CsvHelper';
 import { SearchResultsPage } from '../pages/SearchResultsPage';
 import { ProductInfoPage } from '../pages/ProductInfoPage';
+import { BasePage } from '../pages/BasePage';
 
 //define types for page fixtures:
 type pageFixtures = {
+    basePage: BasePage,
     loginPage: LoginPage,
     homePage: HomePage,
     searchresultspage: SearchResultsPage;
@@ -19,7 +21,10 @@ type pageFixtures = {
 
 //extend playwright base test:
 export let test = baseTest.extend<pageFixtures> ({
-    
+    basePage: async ({ page }, use) => {
+          let basePage = new BasePage(page);
+          await use(basePage);
+    },
     loginPage: async ({ page }, use) => {
           let loginPage = new LoginPage(page);
           await use(loginPage);

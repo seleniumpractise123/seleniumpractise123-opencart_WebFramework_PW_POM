@@ -14,7 +14,8 @@ test.beforeEach(async ({ loginPage }) => {
 
 test('login page title test', async ({ loginPage }) =>{
 
-    const pageTitle = await loginPage.getLoginPageTitle();
+    //const pageTitle = await loginPage.getLoginPageTitle();
+    const pageTitle = await loginPage.getPageTitle();
     console.log('login page title::::', pageTitle);
     expect(pageTitle).toBe('Account Login');
 
@@ -26,12 +27,21 @@ test('forgot pwd link exist test', async ({ loginPage }) =>{
 
 });
 
+test( 'comp logo exists on product page test', async ( { basePage })=> {
+  expect(await basePage.isLogoVisible()).toBeTruthy();
+});
+
+test( 'footers exist on product page test', async ( { basePage })=> {
+  expect(await basePage.getPageFootersCount()).toBe(16);
+});
+
 test('user is able to login to app test', async ({ loginPage, homePage  }) =>{
 
     //await loginPage.doLogin(process.env.USERNAME!, process.env.PASSWORD!);
     await loginPage.doLogin('testautomationplaywrightpomsessionlearning@gamil.com','automationTester@123');
      expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
-     expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
+     //expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
+     expect.soft(await homePage.getPageTitle()).toBe('My Account');
 });
 
 //sequence mode -- only 1 test is running with test data one by ine using testData from fixture

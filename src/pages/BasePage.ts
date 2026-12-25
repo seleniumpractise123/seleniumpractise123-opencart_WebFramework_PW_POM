@@ -23,5 +23,51 @@ export class BasePage {
     }
 
     //Common locators / functionalities / actions
+     async isLogoVisible(): Promise<boolean> {
+        return this.logo.isVisible();
+     }
+
+     async isSearchBoxVisible(): Promise<boolean> {
+        return this.searchBox.isVisible();
+     }
+
+     async isCurrencyBoxVisible(): Promise<boolean> {
+        return this.currency.isVisible();
+     }
+
+     async isCartButtonVisible(): Promise<boolean> {
+        return this.cartButton.isVisible();
+     }
+
+     async getPageFootersCount(): Promise<number> {
+        return this.footerLinks.count();
+     }
+
+     async getPageFooters(): Promise<string[]> {
+        return this.footerLinks.allInnerTexts();
+     }
+
+     //page level generic methods:
+     async getPageTitle(): Promise<String> {
+        return await this.page.title();
+     }
+
+     getCurrecyTitle(): string {
+       return this.page.url();
+     }
+
+     async waitForPageLoad() {
+        await this.page.waitForLoadState('load');
+     }
+    
+     async takeScreenshot(name: string) {
+        return await this.page.screenshot({
+            fullPage: true,
+            path: `reports/screenshot/${name}.png`
+        })
+     }
+
+     
+     
 
 }

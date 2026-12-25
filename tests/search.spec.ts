@@ -22,3 +22,11 @@ for(const row of productData){
     expect(await page.title()).toBe(row.productname);
      });
 }
+
+test( 'comp logo exists on product page test', async ( { basePage })=> {
+  expect(await basePage.isLogoVisible()).toBeTruthy();
+});
+
+test( 'footers exist on product page test', async ( { basePage })=> {
+  expect(await basePage.getPageFootersCount()).toBe(16);
+});
