@@ -1,4 +1,3 @@
-
 import { BasePage } from "./BasePage";
 import type { Locator, Page } from "@playwright/test";
 
@@ -8,7 +7,7 @@ export class HomePage extends BasePage {
     private readonly logoutLink: Locator;
     private readonly headers: Locator;
     private readonly search: Locator;
-    private readonly searchIcon: Locator;
+    private readonly searchButton: Locator;
     
     //const.... of the class: init the locators
     constructor(page: Page){
@@ -16,7 +15,7 @@ export class HomePage extends BasePage {
         this.logoutLink = page.getByRole('link', { name: 'Logout' });
         this.headers = page.getByRole('heading', { level: 2 });
         this.search = page.getByRole('textbox', { name: 'Search' });
-        this.searchIcon = page.locator('div#search button');
+        this.searchButton = page.locator('div#search button');
     }
 
     //public page actions(methods) / behaviour
@@ -36,7 +35,7 @@ export class HomePage extends BasePage {
     async doSearch(searchkey: string): Promise<void> {
         console.log(`search key: ${searchkey}`);
         await this.search.fill(searchkey);
-        await this.searchIcon.click();
+        await this.searchButton.click();
     }
 
     
