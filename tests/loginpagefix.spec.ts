@@ -37,8 +37,8 @@ test( 'footers exist on product page test', async ( { basePage })=> {
 
 test('user is able to login to app test', async ({ loginPage, homePage  }) =>{
 
-    //await loginPage.doLogin(process.env.USERNAME!, process.env.PASSWORD!);
-    await loginPage.doLogin('testautomationplaywrightpomsessionlearning@gamil.com','automationTester@123');
+    await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
+    //await loginPage.doLogin('testautomationplaywrightpomsessionlearning@gamil.com','automationTester@123');
      expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
      //expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
      expect.soft(await homePage.getPageTitle()).toBe('My Account');
